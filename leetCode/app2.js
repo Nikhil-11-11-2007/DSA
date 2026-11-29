@@ -1181,3 +1181,24 @@ const { createLinkedList, printList, ListNode } = require("../linkList/LL-templa
 // }; // TC = O(n), SC = O(n)
 
 // console.log(backspaceCompare("ab#c", "ad#c"))
+
+// que 99 leetcode -> 739 (medium)
+
+/**
+ * @param {number[]} temperatures
+ * @return {number[]}
+ */
+var dailyTemperatures = function (temperatures) {
+    let st = [], ans = []
+    for (let i = temperatures.length - 1; i >= 0; i--) {
+        while (st.length !== 0 && temperatures[st[st.length - 1]] <= temperatures[i]) {
+            st.pop()
+        }
+        if (st.length === 0) ans[i] = 0
+        else ans[i] = st[st.length - 1] - i
+        st.push(i)
+    }
+    return ans
+}; // TC = O(n), SC = O(n)
+
+console.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]))

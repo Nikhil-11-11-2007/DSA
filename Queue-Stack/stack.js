@@ -464,15 +464,15 @@ class Node {
 //         st1.push(i)
 //     }
 
-    // let st2 = [], right = []
-    // for (let i = rectangle.length - 1; i >= 0; i--) {
-    //     while (st2.length !== 0 && rectangle[st2[st2.length - 1]] >= rectangle[i]) {
-    //         st2.pop()
-    //     }
-    //     if (st2.length === 0) right[i] = rectangle.length
-    //     else right[i] = st2[st2.length - 1]
-    //     st2.push(i)
-    // }
+// let st2 = [], right = []
+// for (let i = rectangle.length - 1; i >= 0; i--) {
+//     while (st2.length !== 0 && rectangle[st2[st2.length - 1]] >= rectangle[i]) {
+//         st2.pop()
+//     }
+//     if (st2.length === 0) right[i] = rectangle.length
+//     else right[i] = st2[st2.length - 1]
+//     st2.push(i)
+// }
 //     let maxArea = 0
 //     for (let i = 0; i < rectangle.length; i++) {
 //         let height = rectangle[i]
@@ -531,7 +531,28 @@ class Node {
 
 // console.log(backspaceCompare("ab#c", "ad#c"))
 
-// implementg stack using 2 ques 
+// que 14 leetcode -> 739 (medium)
+
+/**
+ * @param {number[]} temperatures
+ * @return {number[]}
+ */
+var dailyTemperatures = function (temperatures) {
+    let st = [], ans = []
+    for (let i = temperatures.length - 1; i >= 0; i--) {
+        while (st.length !== 0 && temperatures[st[st.length - 1]] <= temperatures[i]) {
+            st.pop()
+        }
+        if (st.length === 0) ans[i] = 0
+        else ans[i] = st[st.length - 1] - i
+        st.push(i)
+    }
+    return ans
+}; // TC = O(n), SC = O(n)
+
+console.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]))
+
+// implementg stack using 2 ques
 
 /**
  * Class to implement Stack using two Queues
@@ -587,45 +608,45 @@ class Node {
 //     }
 // }
 
-class MyQueue {
-    constructor() {
-        // Initialize your stacks here
-        this.st1 = []
-        this.st2 = []
-    }
+// class MyQueue {
+//     constructor() {
+//         // Initialize your stacks here
+//         this.st1 = []
+//         this.st2 = []
+//     }
 
-    push(x) {
-        // Implement push using stacks
-        this.st1.push(x)
-    }
+//     push(x) {
+//         // Implement push using stacks
+//         this.st1.push(x)
+//     }
 
-    pop() {
-        // Implement pop using stacks
-        this.peek()
-        return this.st2.pop()
+//     pop() {
+//         // Implement pop using stacks
+//         this.peek()
+//         return this.st2.pop()
 
-    }
+//     }
 
-    peek() {
-        // Implement peek using stacks
-        if (this.st2.length === 0) {
-            while (this.st1.length > 0) {
-                this.st2.push(this.st1.pop())
-            }
-        }
-        return this.st2[this.st2.length - 1]
-    }
+//     peek() {
+//         // Implement peek using stacks
+//         if (this.st2.length === 0) {
+//             while (this.st1.length > 0) {
+//                 this.st2.push(this.st1.pop())
+//             }
+//         }
+//         return this.st2[this.st2.length - 1]
+//     }
 
-    empty() {
-        // Implement empty using stacks
-        if ((this.st1.length === 0) && (this.st2.length === 0)) return true
-        else return false
-    }
-}
+//     empty() {
+//         // Implement empty using stacks
+//         if ((this.st1.length === 0) && (this.st2.length === 0)) return true
+//         else return false
+//     }
+// }
 
-let q = new MyQueue()
-q.push(10)
-q.push(20)
-q.push(30)
+// let q = new MyQueue()
+// q.push(10)
+// q.push(20)
+// q.push(30)
 
-console.log(q.peek())
+// console.log(q.peek())
