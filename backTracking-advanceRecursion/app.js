@@ -28,19 +28,48 @@
  * @returns {number}
  */
 
-class Solution {
-    towerOfHanoi(n, src, des, hel) {
-        // code here
-        if (n === 1) {
-            console.log(`move ${n}th plate from ${src} to ${des}`)
-            return 1
-        }
-        let count1 = console.log(this.towerOfHanoi(n - 1, src, hel, des));
-        console.log(`move ${n}th plate from ${src} to ${des} .`)
-        let count2 = console.log(this.towerOfHanoi(n - 1, hel, des, src));
-        return count1 + count2 + 1
-    }
-}
+// class Solution {
+//     towerOfHanoi(n, src, des, hel) {
+//         // code here
+//         if (n === 1) {
+//             console.log(`move ${n}th plate from ${src} to ${des}`)
+//             return 1
+//         }
+//         let count1 = console.log(this.towerOfHanoi(n - 1, src, hel, des));
+//         console.log(`move ${n}th plate from ${src} to ${des} .`)
+//         let count2 = console.log(this.towerOfHanoi(n - 1, hel, des, src));
+//         return count1 + count2 + 1
+//     }
+// }
 
-let sol = new Solution()
-console.log(sol.towerOfHanoi(3, "src", "des", "hel"))
+// let sol = new Solution()
+// console.log(sol.towerOfHanoi(3, "src", "des", "hel"))
+
+// que 3 leetcode -> 1823 (medium)
+
+/**
+ * @param {number} n
+ * @param {number} k
+ * @return {number}
+ */
+var solve = function(arr,k,i){
+    if(arr.length === 1) return arr[0]
+    let remove = (i+k)%arr.length
+    arr.splice(remove,1)
+    return solve(arr,k,remove)
+}
+var findTheWinner = function(n, k) {
+    let arr = []
+    for(let i = 1; i<=n; i++) arr.push(i)
+    k = k-1
+    return solve(arr,k,0)
+
+    // josephus approch TC = O(n)
+    // let winner = 0;
+    // for (let i = 2; i <= n; i++) {
+    //     winner = (winner + k) % i;
+    // }
+    // return winner + 1;
+}; // TC = O(n^2), SC = O(n)
+
+console.log(findTheWinner(5,2))
