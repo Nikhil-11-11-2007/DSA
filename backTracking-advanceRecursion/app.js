@@ -51,25 +51,52 @@
  * @param {number} n
  * @param {number} k
  * @return {number}
+*/
+
+// var solve = function(arr,k,i){
+//     if(arr.length === 1) return arr[0]
+//     let remove = (i+k)%arr.length
+//     arr.splice(remove,1)
+//     return solve(arr,k,remove)
+// }
+// var findTheWinner = function(n, k) {
+//     let arr = []
+//     for(let i = 1; i<=n; i++) arr.push(i)
+//     k = k-1
+//     return solve(arr,k,0)
+
+//     // josephus approch TC = O(n)
+//     // let winner = 0;
+//     // for (let i = 2; i <= n; i++) {
+//     //     winner = (winner + k) % i;
+//     // }
+//     // return winner + 1;
+// }; // TC = O(n^2), SC = O(n)
+
+// console.log(findTheWinner(5,2))
+
+// que 4 leetcode -> 78 / gfg
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
  */
-var solve = function(arr,k,i){
-    if(arr.length === 1) return arr[0]
-    let remove = (i+k)%arr.length
-    arr.splice(remove,1)
-    return solve(arr,k,remove)
-}
-var findTheWinner = function(n, k) {
-    let arr = []
-    for(let i = 1; i<=n; i++) arr.push(i)
-    k = k-1
-    return solve(arr,k,0)
+// var solve = function (ans, curr, i, nums) {
+//     if (i === nums.length) return ans.push([...curr])
 
-    // josephus approch TC = O(n)
-    // let winner = 0;
-    // for (let i = 2; i <= n; i++) {
-    //     winner = (winner + k) % i;
-    // }
-    // return winner + 1;
-}; // TC = O(n^2), SC = O(n)
+//     // pick
+//     curr.push(nums[i])
+//     solve(ans, curr, i + 1, nums)
+//     curr.pop()
 
-console.log(findTheWinner(5,2))
+//     // notPick
+
+//     solve(ans, curr, i + 1, nums)
+// }
+// var subsets = function (nums) {
+//     let ans = []
+//     solve(ans, [], 0, nums)
+//     return ans
+// }; // TC = O(n*2^n), SC = O(n*2^n)
+
+// console.log(subsets([1, 2, 3]))
