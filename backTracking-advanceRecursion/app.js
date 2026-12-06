@@ -100,3 +100,28 @@
 // }; // TC = O(n*2^n), SC = O(n*2^n)
 
 // console.log(subsets([1, 2, 3]))
+
+// que 5 gfg power Set
+
+/**
+ * @param {string} s
+ * @returns {string[]}
+ */
+// class Solution {
+//     solve(ans, curr, i, str) {
+//         if (i === str.length) return ans.push(curr)
+        
+//         this.solve(ans, curr+str[i], i + 1, str)
+
+//         this.solve(ans, curr, i + 1, str)
+//     }
+//     powerSet(s) {
+//         // code here
+//         let ans = []
+//         this.solve(ans, "", 0, s)
+//         return ans
+//     }
+// }
+
+// let sol = new Solution()
+// console.log(sol.powerSet("abc"))
