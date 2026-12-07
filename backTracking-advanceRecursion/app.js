@@ -71,11 +71,15 @@
 //     //     winner = (winner + k) % i;
 //     // }
 //     // return winner + 1;
+
+// // optmized TC = O(n), SC = O(n)
+// if (n === 1) return 1;
+// return ((josephus(n - 1, k) + k - 1) % n) + 1;
 // }; // TC = O(n^2), SC = O(n)
 
 // console.log(findTheWinner(5,2))
 
-// que 4 leetcode -> 78 / gfg
+// que 4 leetcode -> 78 (medium) / gfg
 
 /**
  * @param {number[]} nums
@@ -110,7 +114,7 @@
 // class Solution {
 //     solve(ans, curr, i, str) {
 //         if (i === str.length) return ans.push(curr)
-        
+
 //         this.solve(ans, curr+str[i], i + 1, str)
 
 //         this.solve(ans, curr, i + 1, str)
@@ -125,3 +129,65 @@
 
 // let sol = new Solution()
 // console.log(sol.powerSet("abc"))
+
+// que 6 leetcode -> 37 (hard)
+
+/**
+ * @param {character[][]} board
+ * @return {void} Do not return anything, modify board in-place instead.
+ */
+function isValid(mat, i, j, ch) {
+    for (let k = 0; k < 9; k++) {
+        if (mat[i][k] === ch) return false
+        if (mat[k][j] === ch) return false
+    }
+    let subMatI = Math.floor(i / 3) * 3, subMatJ = Math.floor(j / 3) * 3
+    for (let x = 0; x < 3; x++) {
+        for (let y = 0; y < 3; y++) {
+            if (mat[subMatI + x][subMatJ + y] == ch) return false
+        }
+    }
+    return true
+}
+function solve(mat, i, j) {
+    if (i === mat.length) return true
+    let nextI = 0, nextJ = 0
+    if (j === mat[0].length) {
+        nextJ = 0
+        nextI = i + 1
+    } else {
+        nextJ = j + 1
+        nextI = i
+    }
+    if (mat[i][j] !== ".") {
+        if (solve(mat, nextI, nextJ)) return true
+    } else {
+        for (let num = 1; num <= 9; num++) {
+            let ch = String(num)
+            if (isValid(mat, i, j, ch)) {
+                mat[i][j] = ch
+                if (solve(mat, nextI, nextJ)) return true
+                mat[i][j] = "."
+            }
+        }
+    }
+    return false
+}
+var solveSudoku = function (board) {
+    solve(board, 0, 0)
+    return board
+};
+
+console.log(solveSudoku(
+    [["5", "3", ".", ".", "7", ".", ".", ".", "."],
+    ["6", ".", ".", "1", "9", "5", ".", ".", "."],
+    [".", "9", "8", ".", ".", ".", ".", "6", "."],
+    ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
+    ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
+    ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+    [".", "6", ".", ".", ".", ".", "2", "8", "."],
+    [".", ".", ".", "4", "1", "9", ".", ".", "5"],
+    [".", ".", ".", ".", "8", ".", ".", "7", "9"]]
+))
+
+// https://github.com/microsoft/ai-agents-for-beginners
