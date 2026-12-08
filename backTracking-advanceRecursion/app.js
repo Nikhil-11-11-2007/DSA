@@ -136,58 +136,82 @@
  * @param {character[][]} board
  * @return {void} Do not return anything, modify board in-place instead.
  */
-function isValid(mat, i, j, ch) {
-    for (let k = 0; k < 9; k++) {
-        if (mat[i][k] === ch) return false
-        if (mat[k][j] === ch) return false
-    }
-    let subMatI = Math.floor(i / 3) * 3, subMatJ = Math.floor(j / 3) * 3
-    for (let x = 0; x < 3; x++) {
-        for (let y = 0; y < 3; y++) {
-            if (mat[subMatI + x][subMatJ + y] == ch) return false
-        }
-    }
-    return true
-}
-function solve(mat, i, j) {
-    if (i === mat.length) return true
-    let nextI = 0, nextJ = 0
-    if (j === mat[0].length) {
-        nextJ = 0
-        nextI = i + 1
-    } else {
-        nextJ = j + 1
-        nextI = i
-    }
-    if (mat[i][j] !== ".") {
-        if (solve(mat, nextI, nextJ)) return true
-    } else {
-        for (let num = 1; num <= 9; num++) {
-            let ch = String(num)
-            if (isValid(mat, i, j, ch)) {
-                mat[i][j] = ch
-                if (solve(mat, nextI, nextJ)) return true
-                mat[i][j] = "."
-            }
-        }
-    }
-    return false
-}
-var solveSudoku = function (board) {
-    solve(board, 0, 0)
-    return board
-};
+// function isValid(mat, i, j, ch) {
+//     for (let k = 0; k < 9; k++) {
+//         if (mat[i][k] === ch) return false
+//         if (mat[k][j] === ch) return false
+//     }
+//     let subMatI = Math.floor(i / 3) * 3, subMatJ = Math.floor(j / 3) * 3
+//     for (let x = 0; x < 3; x++) {
+//         for (let y = 0; y < 3; y++) {
+//             if (mat[subMatI + x][subMatJ + y] == ch) return false
+//         }
+//     }
+//     return true
+// }
+// function solve(mat, i, j) {
+//     if (i === mat.length) return true
+//     let nextI = 0, nextJ = 0
+//     if (j === mat[0].length) {
+//         nextJ = 0
+//         nextI = i + 1
+//     } else {
+//         nextJ = j + 1
+//         nextI = i
+//     }
+//     if (mat[i][j] !== ".") {
+//         if (solve(mat, nextI, nextJ)) return true
+//     } else {
+//         for (let num = 1; num <= 9; num++) {
+//             let ch = String(num)
+//             if (isValid(mat, i, j, ch)) {
+//                 mat[i][j] = ch
+//                 if (solve(mat, nextI, nextJ)) return true
+//                 mat[i][j] = "."
+//             }
+//         }
+//     }
+//     return false
+// }
+// var solveSudoku = function (board) {
+//     solve(board, 0, 0)
+//     return board
+// };
 
-console.log(solveSudoku(
-    [["5", "3", ".", ".", "7", ".", ".", ".", "."],
-    ["6", ".", ".", "1", "9", "5", ".", ".", "."],
-    [".", "9", "8", ".", ".", ".", ".", "6", "."],
-    ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
-    ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
-    ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
-    [".", "6", ".", ".", ".", ".", "2", "8", "."],
-    [".", ".", ".", "4", "1", "9", ".", ".", "5"],
-    [".", ".", ".", ".", "8", ".", ".", "7", "9"]]
-))
+// console.log(solveSudoku(
+//     [["5", "3", ".", ".", "7", ".", ".", ".", "."],
+//     ["6", ".", ".", "1", "9", "5", ".", ".", "."],
+//     [".", "9", "8", ".", ".", ".", ".", "6", "."],
+//     ["8", ".", ".", ".", "6", ".", ".", ".", "3"],
+//     ["4", ".", ".", "8", ".", "3", ".", ".", "1"],
+//     ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+//     [".", "6", ".", ".", ".", ".", "2", "8", "."],
+//     [".", ".", ".", "4", "1", "9", ".", ".", "5"],
+//     [".", ".", ".", ".", "8", ".", ".", "7", "9"]]
+// ))
+
+// optmized que 5 again
+
+/**
+ * Generate power set of a string in lexicographical order.
+ * @param {string} s
+ * @return {string[]}
+ */
+// function powerSet(s) {
+//     // Write your code here
+//     let ans = []
+//     function backTrack(idx, str) {
+//         ans.push(str)
+//         for (let i = idx; i < s.length; i++) {
+//             backTrack(i + 1, str + s[i])
+
+//         }
+//     }
+//     backTrack(0, "")
+//     return ans
+
+// } // TC = O(n*2^n), SC = O(n*2^n)
+
+
 
 // https://github.com/microsoft/ai-agents-for-beginners
