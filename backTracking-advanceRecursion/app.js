@@ -212,6 +212,59 @@
 
 // } // TC = O(n*2^n), SC = O(n*2^n)
 
-
-
 // https://github.com/microsoft/ai-agents-for-beginners
+
+// que 7 leetcode -> 51 (hard)
+
+/**
+ * @param {number} n
+ * @return {string[][]}
+ */
+// var isValid = function (mat, row, col) {
+//     let i = row, j = col
+//     while (i >= 0) {
+//         if (mat[i--][j] === "Q") return false
+//     }
+//     i = row, j = col
+//     while (i >= 0 && j >= 0) {
+//         if (mat[i--][j--] === "Q") return false
+//     }
+//     i = row, j = col
+//     while (i >= 0 && j < mat.length) {
+//         if (mat[i--][j++] === "Q") return false
+//     }
+//     return true
+// }
+// var solve = function (arr, ans, n, i) {
+//     if (i === n) {
+//         let curr = []
+//         for (let row = 0; row < n; row++) {
+//             let s = ""
+//             for (let col = 0; col < n; col++) {
+//                 if (arr[row][col] === "Q") s += "Q"
+//                 else s += "."
+//             }
+//             curr.push(s)
+//         }
+//         return ans.push(curr)
+//     }
+//     for (let y = 0; y < n; y++) {
+//         if (isValid(arr, i, y)) {
+//             arr[i][y] = "Q"
+//             solve(arr, ans, n, i + 1)
+//             arr[i][y] = "."
+//         }
+//     }
+// }
+// var solveNQueens = function (n) {
+//     let ans = []
+//     let arr = Array.from(
+//         { length: n },
+//         () => Array(n).fill(".")
+//     );
+//     solve(arr, ans, n, 0)
+//     return ans
+
+// }; // TC = O(n^n+1), SC = O(n^2)
+
+// console.log(solveNQueens(4))
