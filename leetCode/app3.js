@@ -251,3 +251,44 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 // }; // TC = O(n^n+1), SC = O(n^2)
 
 // console.log(solveNQueens(4))
+
+// que 106 leetcode -> 52 (hard)
+
+/**
+ * @param {number} n
+ * @return {number}
+ */
+// var isValid = function (mat, row, col) {
+//     let i = row, j = col
+//     while (i >= 0) {
+//         if (mat[i--][j] === "Q") return false
+//     }
+//     i = row, j = col
+//     while (i >= 0 && j >= 0) {
+//         if (mat[i--][j--] === "Q") return false
+//     }
+//     i = row, j = col
+//     while (i >= 0 && j < mat.length) {
+//         if (mat[i--][j++] === "Q") return false
+//     }
+//     return true
+// }
+// var solve = function (arr, count, n, i) {
+//     if (i === n) return count.val++;
+//     for (let y = 0; y < n; y++) {
+//         if (isValid(arr, i, y)) {
+//             arr[i][y] = "Q"
+//             solve(arr, count, n, i + 1)
+//             arr[i][y] = "."
+//         }
+//     }
+// }
+// var totalNQueens = function (n) {
+//     let arr = Array.from(
+//         { length: n },
+//         () => Array(n).fill(".")
+//     );
+//     let count = { val: 0 }
+//     solve(arr, count, n, 0)
+//     return count.val
+// };
