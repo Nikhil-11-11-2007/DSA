@@ -292,3 +292,44 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 //     solve(arr, count, n, 0)
 //     return count.val
 // };
+
+// que 107 leetcode -> 79 (medium)
+
+/**
+ * @param {character[][]} board
+ * @param {string} word
+ * @return {boolean}
+ */
+// var solve = function (board, word, i, j, t) {
+//     if (t === word.length) return true
+//     if (i === -1 || i === board.length || j === -1 || j === board[0].length || board[i][j] !== word[t]) return false
+//     let temp = board[i][j]
+//     board[i][j] = "."
+//     let isFlag =
+//         solve(board, word, i, j + 1, t + 1) ||
+//         solve(board, word, i + 1, j, t + 1) ||
+//         solve(board, word, i, j - 1, t + 1) ||
+//         solve(board, word, i - 1, j, t + 1)
+//     board[i][j] = temp
+//     return isFlag
+
+// };
+
+// var exist = function (board, word) {
+//     for (let i = 0; i < board.length; i++) {
+//         for (let j = 0; j < board[0].length; j++) {
+//             if (solve(board, word, i, j, 0)) return true
+//         }
+//     }
+
+//     return false
+// }; // TC O(m*n*3^L), SC = O(L), where L = words ki length
+
+// const board = [
+//     ["A", "B", "C", "E"],
+//     ["S", "F", "C", "S"],
+//     ["A", "D", "E", "E"]
+// ];
+// const word = "ABCCED";
+
+// console.log(exist(board, word))
