@@ -350,3 +350,46 @@
 // const word = "ABCCED";
 
 // console.log(exist(board, word))
+
+// que 10 leetcode -> 46 (medium)
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+// method 1 brootforce
+// var solve = function (ans, curr, isVisited, i, nums) {
+//     if (i === nums.length) return ans.push([...curr])
+//     for (let j = 0; j < nums.length; j++) {
+//         if(!isVisited[j]){
+//             curr.push(nums[j])
+//             isVisited[j] = true
+//             solve(ans,curr,isVisited,i+1,nums)
+//             curr.pop()
+//             isVisited[j] = false
+//         }
+//     }
+// }
+// var permute = function (nums) {
+//     let ans = []
+//     solve(ans, [], [], 0, nums)
+//     return ans
+// }; // TC = O(n*n!), SC = O(n*n!)
+
+// method 2
+
+// var solve = function (ans, i, nums) {
+//     if (i === nums.length - 1) return ans.push([...nums])
+//     for (let j = i; j < nums.length; j++) {
+//         [nums[i], nums[j]] = [nums[j], nums[i]];
+//         solve(ans, i + 1, nums);
+//         [nums[i], nums[j]] = [nums[j], nums[i]];
+//     }
+// }
+// var permute = function (nums) {
+//     let ans = []
+//     solve(ans, 0, nums)
+//     return ans
+// }; // TC = O(n*n!), SC = O(n*n!)
+
+// console.log(permute([1, 2, 3]))
