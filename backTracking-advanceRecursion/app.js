@@ -210,7 +210,7 @@
 //     backTrack(0, "")
 //     return ans
 
-// } // TC = O(n*2^n), SC = O(n*2^n)
+// }  
 
 // https://github.com/microsoft/ai-agents-for-beginners
 
@@ -393,3 +393,53 @@
 // }; // TC = O(n*n!), SC = O(n*n!)
 
 // console.log(permute([1, 2, 3]))
+
+// que 11 leetcode -> 90 (medium)
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+// method 1 brootforce
+// var solve = function (ans, curr, i, nums) {
+//     ans.push([...curr])
+//     let set = new Set()
+//     for (let j = i; j < nums.length; j++) {
+//         if (set.has(nums[j])) continue
+//         set.add(nums[j])
+//         curr.push(nums[j])
+//         solve(ans, curr, j + 1, nums)
+//         curr.pop()
+//     }
+
+// }
+// var subsetsWithDup = function (nums) {
+//     nums.sort((a, b) => a - b)
+//     let ans = []
+//     solve(ans, [], 0, nums)
+//     return ans
+// }; // TC = O(n*2^n), SC = O(n*2^n)
+
+// method 2 
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+var solve = function (ans, curr, i, nums) {
+    if (i === nums.length) return ans.push([...curr])
+    // pick
+    curr.push(nums[i])
+    solve(ans, curr, i + 1, nums)
+    curr.pop()
+    while (i + 1 < nums.length && nums[i] === nums[i + 1]) i++
+    solve(ans, curr, i + 1, nums)
+}
+var subsetsWithDup = function (nums) {
+    nums.sort((a, b) => a - b)
+    let ans = []
+    solve(ans, [], 0, nums)
+    return ans
+};
+
+console.log(subsetsWithDup([1, 2, 2]))
