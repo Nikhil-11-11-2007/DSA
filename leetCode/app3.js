@@ -376,3 +376,83 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 // }; // TC = O(n*n!), SC = O(n*n!)
 
 // console.log(permute([1, 2, 3]))
+
+// que 109 leetcode -> 90 (medium)
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+// method 1 brootforce
+// var solve = function (ans, curr, i, nums) {
+//     ans.push([...curr])
+//     let set = new Set()
+//     for (let j = i; j < nums.length; j++) {
+//         if (set.has(nums[j])) continue
+//         set.add(nums[j])
+//         curr.push(nums[j])
+//         solve(ans, curr, j + 1, nums)
+//         curr.pop()
+//     }
+
+// }
+// var subsetsWithDup = function (nums) {
+//     nums.sort((a, b) => a - b)
+//     let ans = []
+//     solve(ans, [], 0, nums)
+//     return ans
+// }; // TC = O(n*2^n), SC = O(n*2^n)
+
+// method 2 
+
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+// var solve = function (ans, curr, i, nums) {
+//     if (i === nums.length) return ans.push([...curr])
+//     // pick
+//     curr.push(nums[i])
+//     solve(ans, curr, i + 1, nums)
+//     curr.pop()
+//     while (i + 1 < nums.length && nums[i] === nums[i + 1]) i++
+//     solve(ans, curr, i + 1, nums)
+// }
+// var subsetsWithDup = function (nums) {
+//     nums.sort((a, b) => a - b)
+//     let ans = []
+//     solve(ans, [], 0, nums)
+//     return ans
+// };
+
+// console.log(subsetsWithDup([1, 2, 2]))
+
+// que 110 leetcode -> 17 (medium)
+
+/**
+ * @param {string} digits
+ * @return {string[]}
+ */
+// var solve = function (ans, cur, i, digits, map) {
+//     if (i === digits.length) return ans.push(cur)
+//     let temp = map.get(digits[i])
+//     for (let j = 0; j < temp.length; j++) {
+//         solve(ans, cur + temp[j], i + 1, digits, map)
+//     }
+// }
+// var letterCombinations = function (digits) {
+//     let map = new Map()
+//     map.set("2", "abc")
+//     map.set("3", "def")
+//     map.set("4", "ghi")
+//     map.set("5", "jkl")
+//     map.set("6", "mno")
+//     map.set("7", "pqrs")
+//     map.set("8", "tuv")
+//     map.set("9", "wxyz")
+//     let ans = []
+//     solve(ans, "", 0, digits, map)
+//     return ans
+// }; // TC = O(n*4^n), SC = O(n*4^n)
+
+// console.log(letterCombinations("33"))
