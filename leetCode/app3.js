@@ -456,3 +456,48 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 // }; // TC = O(n*4^n), SC = O(n*4^n)
 
 // console.log(letterCombinations("33"))
+
+// que 111 leetcode -> 39 (medium)
+
+/**
+ * @param {number[]} candidates
+ * @param {number} target
+ * @return {number[][]}
+ */
+// method 1
+// var solve = function (ans, curr, i, arr, target) {
+//     if (i === arr.length) {
+//         if (target === 0) return ans.push([...curr])
+//         else return
+//     }
+
+//     if (arr[i] <= target) {
+//         curr.push(arr[i])
+//         solve(ans, curr, i, arr, target - arr[i])
+//         curr.pop()
+//     } 
+//     solve(ans, curr, i + 1, arr, target)
+
+
+// }
+// var combinationSum = function (candidates, target) {
+//     let ans = []
+//     solve(ans, [], 0, candidates, target)
+//     return ans
+// }; // TC = O(2^n+T/m), SC = O(k*T/m) where  n = canidates length, T = target, m = minimum candidate, k = total valid combination
+// method 2 efficient
+// var solve = function (ans, curr, i, nums, target) {
+//     if (target === 0) return ans.push([...curr])
+//     for (let j = i; j < nums.length; j++) {
+//         if (nums[j] > target) continue
+//         curr.push(nums[j])
+//         solve(ans, curr, j, nums, target - nums[j])
+//         curr.pop()
+//     }
+// }
+// var combinationSum = function (candidates, target) {
+//     let ans = []
+//     solve(ans, [], 0, candidates, target)
+//     return ans
+// };
+// console.log(combinationSum([2, 3, 5], 8))
