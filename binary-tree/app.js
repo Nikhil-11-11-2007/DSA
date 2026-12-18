@@ -1,36 +1,137 @@
+const { buildTree } = require("./tree-templete")
+
 let prompt = require("prompt-sync")()
 
-class Node {
-    constructor(val) {
-        this.data = val
-        this.left = this.rigth = null
-    }
-}
+// class Node {
+//     constructor(val) {
+//         this.data = val
+//         this.left = this.rigth = null
+//     }
+// }
+// class Tree {
+//     constructor() {
+//         this.root = null
+//     }
+//     buildTree() {
+//         let data = +prompt("Enter a number ")
+//         if (data === -1) return null
+//         let newRoot = new Node(data)
+//         console.log("enter left child for " + data)
+//         newRoot.left = this.buildTree()
+//         console.log("enter right child for " + data)
+//         newRoot.rigth = this.buildTree()
+//         return newRoot
+//     }
+//     // this is pree order traversel
+//     preeOrder(root) {
+//         if (root === null) return
+//         process.stdout.write(root.data + " ")
+//         this.preeOrder(root.left)
+//         this.preeOrder(root.rigth)
+//     }
+//     inOrder(root) {
+//         if (root === null) return
+//         this.inOrder(root.left)
+//         process.stdout.write(root.data + " ")
+//         this.inOrder(root.rigth)
+//     }
+//     postOrder(root) {
+//         if (root === null) return
+//         this.postOrder(root.left)
+//         this.postOrder(root.rigth)
+//         process.stdout.write(root.data + " ")
+//     }
+// } // 2^n time complexity to khalayegi
 
-class Tree {
-    constructor() {
-        this.root = null
-    }
-    buildTree() {
-        let data = +prompt("Enter a number ")
-        if (data === -1) return null
-        let newRoot = new Node(data)
-        console.log("enter left child for " + data)
-        newRoot.left = this.buildTree()
-        console.log("enter right child for " + data)
-        newRoot.rigth = this.buildTree()
-        return newRoot
-    }
+// let obj = new Tree()
 
-    printTree(root) {
-        if (root === null) return
-        process.stdout.write(root.data + " ")
-        this.printTree(root.left)
-        this.printTree(root.rigth)
-    }
-}
+// this.root = obj.buildTree()
+// obj.preeOrder(this.root) // 10 20 40 50 30 60 70 
+// obj.inOrder(this.root) // 40 20 50 10 60 30 70 
+// obj.postOrder(this.root) // 40 50 20 60 70 30 10 
 
-let obj = new Tree()
+// que 94,144,145
 
-this.root = obj.buildTree()
-obj.printTree(this.root)
+// que 1 leetcode -> 94(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// function solve(root, ans) {
+//     if (root === null) return
+//     solve(root.left, ans)
+//     ans.push(root.val)
+//     solve(root.right, ans)
+// }
+// var inorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // TC = O(n), SC = O(n)
+
+// console.log(inorderTraversal(buildTree([1, null, 2, 3])))
+
+// que 2 leetcode -> 144(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// var solve = function (root, ans) {
+//     if (root === null) return
+//     ans.push(root.val)
+//     solve(root.left, ans)
+//     solve(root.right, ans)
+// }
+// var preorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // TC = O(n), SC = O(n)
+
+// console.log(preorderTraversal(buildTree([1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9])))
+
+// que 3 leetcode -> 145(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// var solve = function (root, ans) {
+//     if (root === null) return
+//     solve(root.left, ans)
+//     solve(root.right, ans)
+//     ans.push(root.val)
+// }
+// var postorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // // TC = O(n), SC = O(n)
+
+// console.log(postorderTraversal(buildTree([1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9])))
