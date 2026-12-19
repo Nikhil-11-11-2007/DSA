@@ -501,3 +501,181 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 //     return ans
 // };
 // console.log(combinationSum([2, 3, 5], 8))
+
+// que 112 leetcode -> 94(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// function solve(root, ans) {
+//     if (root === null) return
+//     solve(root.left, ans)
+//     ans.push(root.val)
+//     solve(root.right, ans)
+// }
+// var inorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // TC = O(n), SC = O(n)
+
+// console.log(inorderTraversal(buildTree([1, null, 2, 3])))
+
+// que 113 leetcode -> 144(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// var solve = function (root, ans) {
+//     if (root === null) return
+//     ans.push(root.val)
+//     solve(root.left, ans)
+//     solve(root.right, ans)
+// }
+// var preorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // TC = O(n), SC = O(n)
+
+// console.log(preorderTraversal(buildTree([1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9])))
+
+// que 114 leetcode -> 145(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// var solve = function (root, ans) {
+//     if (root === null) return
+//     solve(root.left, ans)
+//     solve(root.right, ans)
+//     ans.push(root.val)
+// }
+// var postorderTraversal = function (root) {
+//     let ans = []
+//     solve(root, ans)
+//     return ans
+// }; // // TC = O(n), SC = O(n)
+
+// console.log(postorderTraversal(buildTree([1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9])))
+
+// que 115 leetcode -> 104(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number}
+ */
+// var maxDepth = function (root) {
+//     if (root === null) return 0
+//     return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1
+// }; // TC = O(n), SC = O(h) where h = tree ki height
+
+// console.log(maxDepth(buildTree([3, 9, 20, null, null, 15, 7])))
+
+// que 116 leetcode -> 102 (medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[][]}
+ */
+
+// this ques is also algorithem BFS
+// var levelOrder = function (root) {
+//     let ans = []
+//     if (root === null) return ans
+//     let q = []
+//     q.push(root)
+
+//     while (q.length !== 0) {
+//         let size = q.length
+//         let curr = []
+//         for (let i = 0; i < size; i++) {
+//             let temp = q.shift()
+//             curr.push(temp.val)
+//             if (temp.left !== null) q.push(temp.left)
+//             if (temp.right !== null) q.push(temp.right)
+//         }
+//         ans.push([...curr])
+//     }
+//     return ans
+// }; // TC O(n^2), SC = O(n)
+
+// method 2
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[][]}
+ */
+// var levelOrder = function (root) {
+//     let ans = []
+//     if (root === null) return ans
+//     let q = []
+//     q.push(root)
+//     let j = 0
+
+//     while (q.length > j) {
+//         let size = q.length - j
+//         let curr = []
+//         for (let i = 0; i < size; i++) {
+//             let temp = q[j++];
+//             curr.push(temp.val)
+//             if (temp.left !== null) q.push(temp.left)
+//             if (temp.right !== null) q.push(temp.right)
+//         }
+//         ans.push(curr)
+//     }
+//     return ans
+// }; // TC O(n), SC = O(n)
+
+// console.log(levelOrder(buildTree([3, 9, 20, null, null, 15, 7])))
