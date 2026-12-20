@@ -679,3 +679,27 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 // }; // TC O(n), SC = O(n)
 
 // console.log(levelOrder(buildTree([3, 9, 20, null, null, 15, 7])))
+
+// que 117 leetcode -> 100(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} p
+ * @param {TreeNode} q
+ * @return {boolean}
+ */
+// var isSameTree = function (p, q) {
+//     if (p === null && q === null) return true
+//     if ((p !== null && q === null) || (p === null && q !== null)) return false
+//     if (p.val === q.val) {
+//         return isSameTree(p.left, q.left) && isSameTree(p.right, q.right)
+//     }
+//     return false
+// }; // TC = O(n), SC = O(h)
