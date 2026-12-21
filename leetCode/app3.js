@@ -403,7 +403,7 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 //     return ans
 // }; // TC = O(n*2^n), SC = O(n*2^n)
 
-// method 2 
+// method 2
 
 /**
  * @param {number[]} nums
@@ -475,7 +475,7 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 //         curr.push(arr[i])
 //         solve(ans, curr, i, arr, target - arr[i])
 //         curr.pop()
-//     } 
+//     }
 //     solve(ans, curr, i + 1, arr, target)
 
 
@@ -703,3 +703,88 @@ const { createLinkedList, printList } = require("../linkList/LL-template");
 //     }
 //     return false
 // }; // TC = O(n), SC = O(h)
+
+// que 118 leetcode -> 101 (easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {boolean}
+ */
+// function solve(p, q) {
+//     if (p === null && q === null) return true
+//     if ((p !== null && q === null) || (p === null && q !== null)) return false
+//     if (p.val === q.val) {
+//         return solve(p.left, q.right) && solve(p.right, q.left)
+//     }
+//     return false
+// }
+// var isSymmetric = function (root) {
+//     return solve(root.left, root.right)
+// }; // TC = O(n), SC = O(h)
+
+// console.log(isSymmetric(buildTree([1, 2, 2, 3, 4, 4, 3])))
+
+// que 119 leetcode -> 112 (easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} targetSum
+ * @return {boolean}
+ */
+// var hasPathSum = function (root, targetSum) {
+//     if (root == null) return false
+//     if (root.left === null && root.right === null && root.val === targetSum) return true
+//     return hasPathSum(root.left, targetSum - root.val) || hasPathSum(root.right, targetSum - root.val)
+// }; // TC = O(n), SC = O(h)
+// console.log(hasPathSum(buildTree([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1]), 22))
+
+// que 120 leetcode -> 113(medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} targetSum
+ * @return {number[][]}
+ */
+// var solve = function (ans, curr, root, target) {
+//     if (root == null) return;
+//     curr.push(root.val)
+//     if (root.left === null && root.right === null && root.val === target) {
+//         ans.push([...curr])
+//         return curr.pop()
+//     }
+//     solve(ans, curr, root.left, target - root.val)
+//     solve(ans, curr, root.right, target - root.val)
+//     curr.pop()
+
+// }
+// var pathSum = function (root, targetSum) {
+//     let ans = []
+//     solve(ans, [], root, targetSum)
+//     return ans
+// }; // TC = O(n^2), SC = O(h)
+
+// console.log(pathSum(buildTree([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1]), 22))

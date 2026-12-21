@@ -46,9 +46,9 @@ let prompt = require("prompt-sync")()
 // let obj = new Tree()
 
 // this.root = obj.buildTree()
-// obj.preeOrder(this.root) // 10 20 40 50 30 60 70 
-// obj.inOrder(this.root) // 40 20 50 10 60 30 70 
-// obj.postOrder(this.root) // 40 50 20 60 70 30 10 
+// obj.preeOrder(this.root) // 10 20 40 50 30 60 70
+// obj.inOrder(this.root) // 40 20 50 10 60 30 70
+// obj.postOrder(this.root) // 40 50 20 60 70 30 10
 
 // que 1 leetcode -> 94(easy)
 
@@ -243,11 +243,96 @@ let prompt = require("prompt-sync")()
  * @param {TreeNode} q
  * @return {boolean}
  */
-var isSameTree = function (p, q) {
-    if (p === null && q === null) return true
-    if ((p !== null && q === null) || (p === null && q !== null)) return false
-    if (p.val === q.val) {
-        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right)
-    }
-    return false
-}; // TC = O(n), SC = O(h)
+// var isSameTree = function (p, q) {
+//     if (p === null && q === null) return true
+//     if ((p !== null && q === null) || (p === null && q !== null)) return false
+//     if (p.val === q.val) {
+//         return isSameTree(p.left, q.left) && isSameTree(p.right, q.right)
+//     }
+//     return false
+// }; // TC = O(n), SC = O(h)
+
+// que 7 leetcode -> 101 (easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {boolean}
+ */
+// function solve(p, q) {
+//     if (p === null && q === null) return true
+//     if ((p !== null && q === null) || (p === null && q !== null)) return false
+//     if (p.val === q.val) {
+//         return solve(p.left, q.right) && solve(p.right, q.left)
+//     }
+//     return false
+// }
+// var isSymmetric = function (root) {
+//     return solve(root.left, root.right)
+// }; // TC = O(n), SC = O(h)
+
+// console.log(isSymmetric(buildTree([1, 2, 2, 3, 4, 4, 3])))
+
+// que 8 leetcode -> 112 (easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} targetSum
+ * @return {boolean}
+ */
+// var hasPathSum = function (root, targetSum) {
+//     if (root == null) return false
+//     if (root.left === null && root.right === null && root.val === targetSum) return true
+//     return hasPathSum(root.left, targetSum - root.val) || hasPathSum(root.right, targetSum - root.val)
+// }; // TC = O(n), SC = O(h)
+// console.log(hasPathSum(buildTree([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1]), 22))
+
+// que 9 leetcode -> 113(medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} targetSum
+ * @return {number[][]}
+ */
+// var solve = function (ans, curr, root, target) {
+//     if (root == null) return;
+//     curr.push(root.val)
+//     if (root.left === null && root.right === null && root.val === target) {
+//         ans.push([...curr])
+//         return curr.pop()
+//     }
+//     solve(ans, curr, root.left, target - root.val)
+//     solve(ans, curr, root.right, target - root.val)
+//     curr.pop()
+
+// }
+// var pathSum = function (root, targetSum) {
+//     let ans = []
+//     solve(ans, [], root, targetSum)
+//     return ans
+// }; // TC = O(n^2), SC = O(h)
+
+// console.log(pathSum(buildTree([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1]), 22))
