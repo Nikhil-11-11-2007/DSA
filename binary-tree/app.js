@@ -336,3 +336,56 @@ let prompt = require("prompt-sync")()
 // }; // TC = O(n^2), SC = O(h)
 
 // console.log(pathSum(buildTree([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1]), 22))
+
+// que 10 leetcode -> 226(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {TreeNode}
+ */
+// var invertTree = function (root) {
+//     if (root === null) return root
+//     let left = invertTree(root.left);
+//     let right = invertTree(root.right);
+//     [root.left, root.right] = [right, left]
+//     return root
+// }; // TC = O(n), SC = O(h)
+
+// console.log(invertTree(buildTree([4, 2, 7, 1, 3, 6, 9])))
+
+// que 11 leetcode -> 543(easy)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number}
+ */
+// var diameterOfBinaryTree = function (root) {
+//     let diameter = 0
+//     function solve(root) {
+//         if (root === null) return 0
+//         let left = solve(root.left)
+//         let right = solve(root.right);
+//         diameter = Math.max(diameter, left + right)
+//         return Math.max(left, right) + 1
+//     }
+//     solve(root)
+//     return diameter
+// }; // TC = O(n), SC = O(h)
+
+// console.log(diameterOfBinaryTree(buildTree([1,2,3,4,5])))
