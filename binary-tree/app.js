@@ -389,3 +389,110 @@ let prompt = require("prompt-sync")()
 // }; // TC = O(n), SC = O(h)
 
 // console.log(diameterOfBinaryTree(buildTree([1,2,3,4,5])))
+
+// que 12 gfg 
+
+/**
+ * @param {Node} root
+ * @returns {number[]}
+ */
+
+/* Structure of Binary Tree Node
+class Node {
+    constructor(val) {
+        this.data = val;
+        this.left = null;
+        this.right = null;
+    }
+}*/
+
+
+// function leftView(root) {
+//     // code here
+//     // method 1 bfs approch TC = O(n), SC = O(n)
+//     // let ans = [];
+//     // if (root === null) return ans;
+//     // let q = [];
+//     // q.push(root);
+//     // let j = 0
+//     // while (q.length !== j) {
+//     //     let size = q.length - j;
+//     //     for (let i = 0; i < size; i++) {
+//     //         let temp = q[j++];
+//     //         if (i === 0) ans.push(temp.val);
+//     //         if (temp.left !== null) q.push(temp.left);
+//     //         if (temp.right !== null) q.push(temp.right);
+//     //     }
+//     // }
+
+//     // return ans;
+
+//     // method 2 DFS TC = O(n), SC = O(n)
+
+// let ans = []
+// if (root === null) return ans
+// let level = 0
+// function solve(ans, root, level) {
+//     if (root === null) return
+//     if (level === ans.length) ans.push(root.val)
+//     solve(ans, root.left, level + 1)
+//     solve(ans, root.right, level + 1)
+// }
+// solve(ans, root, level)
+// return ans
+
+
+// }
+
+// console.log(leftView(buildTree([10, 20, 30, 40, 50, null, null])))
+
+// que 13 leetcode -> 199
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[]}
+ */
+// var rightSideView = function (root) {
+//     // method 1 BFS
+//     // let ans = [];
+//     // if (root === null) return ans;
+//     // let q = [];
+//     // q.push(root);
+//     // let j = 0
+//     // while (q.length > j) {
+//     //     let size = q.length - j;
+//     //     for (let i = 0; i < size; i++) {
+//     //         let temp = q[j++];
+//     //         if (i == size - 1) ans.push(temp.val);
+//     //         if (temp.left !== null) q.push(temp.left);
+//     //         if (temp.right !== null) q.push(temp.right);
+//     //     }
+//     // }
+
+//     // return ans;
+
+//     // method 2 DFS TC = O(n), SC = O(n)
+
+//     let ans = []
+//     if (root === null) return ans
+//     let level = 0
+//     function solve(ans, root, level) {
+//         if (root === null) return
+//         if (level === ans.length) ans.push(root.val)
+//         solve(ans, root.right, level + 1)
+//         solve(ans, root.left, level + 1)
+//     }
+//     solve(ans, root, level)
+//     return ans
+
+// };
+
+// console.log(rightSideView(buildTree([1, 2, 3, 4, null, null, null, 5])))
