@@ -496,3 +496,87 @@ class Node {
 // };
 
 // console.log(rightSideView(buildTree([1, 2, 3, 4, null, null, null, 5])))
+
+// que 14 GFG Top View Of Binary Tree
+
+/**
+ * @param {Node} root
+ * @returns {number[]}
+ */
+
+/*
+class Node {
+    constructor(data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    }
+} */
+
+// method 1 DFS 
+
+// class Pair {
+//     constructor(ele, level) {
+//         this.ele = ele,
+//             this.level = level
+//     }
+// }
+// function solve(root, hd, level, map) {
+//     if (root === null) return
+//     if (!map.has(hd) || level < map.get(hd).level) {
+//         map.set(hd, new Pair(root.val, level))
+//     }
+//     solve(root.left, hd - 1, level + 1, map)
+//     solve(root.right, hd + 1, level + 1, map)
+// } // TC = O(n)
+// function topView(root) {
+//     // code here
+//     let ans = []
+//     if (root === null) return ans
+//     let map = new Map()
+//     solve(root, 0, 0, map, ans)
+//     let sortedKeys = [...map.keys()].sort((a, b) => a - b)
+//     for (let i = 0; i < sortedKeys.length; i++) {
+//         ans.push(map.get(sortedKeys[i]).ele)
+//     }
+//     return ans
+// } // ye sorting or copy ke wajha se NlogN to tolal O(n)+O(nlogn) = O(nlog(n)), SC = O(n)
+
+// method 2 BFS
+
+// class Pair {
+//     constructor(ele, hd) {
+//         this.ele = ele,
+//             this.hd = hd
+//     }
+// }
+
+// function topView(root) {
+//     // code here
+//     let ans = []
+//     if (root === null) return ans
+//     let q = []
+//     q.push(new Pair(root, 0))
+//     let map = new Map()
+//     let j = 0
+//     while (q.length > j) {
+//         let size = q.length - j;
+//         for (let i = 0; i < size; i++) {
+//             let temp = q[j++]
+//             let node = temp.ele
+//             let hd = temp.hd
+
+//             if (!map.has(hd)) map.set(hd, node.val)
+//             if (node.left !== null) q.push(new Pair(node.left, hd - 1))
+//             if (node.right !== null) q.push(new Pair(node.right, hd + 1))
+//         }
+//     } // in dono lop se O(n) bni TC 
+
+//     let SortedKey = [...map.keys()].sort((a, b) => a - b)
+//     for (let i = 0; i < SortedKey.length; i++) {
+//         ans.push(map.get(SortedKey[i]))
+//     }
+//     return ans
+// } // ye sorting or copy ke wajha se NlogN to tolal O(n)+O(nlogn) = O(nlog(n)), SC = O(n)
+
+// console.log(topView(buildTree([10, 20, 30, 40, 60, 90, 100])))
