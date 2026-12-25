@@ -628,35 +628,153 @@ class Node {
 
 // method 2 BFS
 
-class Pair {
-    constructor(ele, hd) {
-        (this.ele = ele), (this.hd = hd);
-    }
-}
-class Solution {
-    bottomView(root) {
-        // code here
-        let ans = [];
-        if (root === null) return ans;
-        let q = [];
-        q.push(new Pair(root, 0));
-        let map = new Map();
-        let j = 0;
-        while (q.length > j) {
-            let size = q.length - j;
-            for (let i = 0; i < size; i++) {
-                let temp = q[j++];
-                let node = temp.ele, hd = temp.hd;
-                map.set(hd, node.data);
-                if (map.has(hd)) map.set(hd, node.data);
-                if (node.left !== null) q.push(new Pair(node.left, hd - 1));
-                if (node.right !== null) q.push(new Pair(node.right, hd + 1));
-            }
-        }
-        let sortedKeys = [...map.keys()].sort((a, b) => a - b);
-        for (let i = 0; i < sortedKeys.length; i++) {
-            ans.push(map.get(sortedKeys[i]));
-        }
-        return ans;
-    }
-}
+// class Pair {
+//     constructor(ele, hd) {
+//         (this.ele = ele), (this.hd = hd);
+//     }
+// }
+// class Solution {
+//     bottomView(root) {
+//         // code here
+//         let ans = [];
+//         if (root === null) return ans;
+//         let q = [];
+//         q.push(new Pair(root, 0));
+//         let map = new Map();
+//         let j = 0;
+//         while (q.length > j) {
+//             let size = q.length - j;
+//             for (let i = 0; i < size; i++) {
+//                 let temp = q[j++];
+//                 let node = temp.ele, hd = temp.hd;
+//                 map.set(hd, node.data);
+//                 if (map.has(hd)) map.set(hd, node.data);
+//                 if (node.left !== null) q.push(new Pair(node.left, hd - 1));
+//                 if (node.right !== null) q.push(new Pair(node.right, hd + 1));
+//             }
+//         }
+//         let sortedKeys = [...map.keys()].sort((a, b) => a - b);
+//         for (let i = 0; i < sortedKeys.length; i++) {
+//             ans.push(map.get(sortedKeys[i]));
+//         }
+//         return ans;
+//     }
+// }
+
+
+// que 16 leetcode -> 987(hard)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {number[][]}
+ */
+// class Pair {
+//     constructor(ele, level) {
+//         this.ele = ele,
+//             this.level = level
+//     }
+// }
+// var verticalTraversal = function (root) {
+//     let ans = []
+//     if (root === null) return ans
+//     let map = new Map()
+//     function solve(root, level, hd, map) {
+//         if (root === null) return
+
+//         if (!map.has(hd)) map.set(hd, [])
+//         map.get(hd).push(new Pair(root.val, level))
+//         solve(root.left, level + 1, hd - 1, map)
+//         solve(root.right, level + 1, hd + 1, map)
+//     }
+//     solve(root, 0, 0, map)
+
+//     let sortedKeys = [...map.keys()].sort((a, b) => a - b)
+
+//     for (let i = 0; i < sortedKeys.length; i++) {
+//         let temp = map.get(sortedKeys[i])
+//         temp.sort((a, b) => {
+//             if (a.level !== b.level) return a.level - b.level
+//             return a.ele - b.ele
+//         })
+
+//         let arr = []
+
+//         for (let j = 0; j < temp.length; j++) {
+//             arr.push(temp[j].ele)
+//         }
+//         ans.push(arr)
+//     }
+
+//     return ans
+// }; // TC = O(nlog(n)), SC = O(n)
+
+// 2nd mthod 
+
+
+// class Pair {
+//     constructor(ele, level, hd) {
+//         this.ele = ele;
+//         this.level = level;
+//         this.hd = hd;
+//     }
+// }
+
+// var verticalTraversal = function (root) {
+//     let ans = [];
+//     if (root === null) return ans;
+//     let q = [];
+//     let map = new Map();
+//     let j = 0;
+//     q.push(new Pair(root, 0, 0));
+
+//     while (q.length > j) {
+//         let size = q.length - j;
+//         for (let i = 0; i < size; i++) {
+//             let temp = q[j++];
+
+//             let node = temp.ele;
+//             let level = temp.level;
+//             let hd = temp.hd;
+
+//             if (!map.has(hd)) map.set(hd, []);
+//             map.get(hd).push(new Pair(node.val, level));
+
+//             if (node.left !== null) q.push(new Pair(node.left, level + 1, hd - 1));
+//             if (node.right !== null) q.push(new Pair(node.right, level + 1, hd + 1));
+//         }
+//     }
+
+//     let sortedKeys = [...map.keys()].sort((a, b) => a - b);
+
+//     for (let i = 0; i < sortedKeys.length; i++) {
+//         let temp = map.get(sortedKeys[i]);
+
+//         temp.sort((a, b) => {
+//             if (a.level !== b.level) {
+//                 return a.level - b.level;
+//             }
+//             return a.ele - b.ele;
+//         });
+
+//         let arr = [];
+
+//         for (let j = 0; j < temp.length; j++) {
+//             arr.push(temp[j].ele);
+//         }
+
+//         ans.push(arr);
+//     }
+
+//     return ans;
+// };
+
+
+// console.log(verticalTraversal(buildTree([1, 2, 3, 4, 5, 6, 7])))
