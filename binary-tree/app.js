@@ -580,3 +580,83 @@ class Node {
 // } // ye sorting or copy ke wajha se NlogN to tolal O(n)+O(nlogn) = O(nlog(n)), SC = O(n)
 
 // console.log(topView(buildTree([10, 20, 30, 40, 60, 90, 100])))
+
+// 15 gfg bottom view 
+
+/* Definition for Node
+class Node {
+    constructor(val) {
+        this.data = val;
+        this.left = null;
+        this.right = null;
+    }
+} */
+
+/**
+ * @param {Node} root
+ * @returns {number[]}
+ */
+// method 1 DFS
+// class Pair {
+//     constructor(ele, level) {
+//         (this.ele = ele), (this.level = level);
+//     }
+// }
+
+// class Solution {
+//     solve(root, hd, level, map) {
+//         if (root === null) return;
+//         if (!map.has(hd) || level >= map.get(hd).level) {
+//             map.set(hd, new Pair(root.data, level));
+//         }
+//         this.solve(root.left, hd - 1, level + 1, map);
+//         this.solve(root.right, hd + 1, level + 1, map);
+//     }
+//     bottomView(root) {
+//         // code here
+//         let ans = [];
+//         if (root === null) return ans;
+//         let map = new Map();
+//         this.solve(root, 0, 0, map, ans);
+//         let sortedKeys = [...map.keys()].sort((a, b) => a - b);
+//         for (let i = 0; i < sortedKeys.length; i++) {
+//             ans.push(map.get(sortedKeys[i]).ele);
+//         }
+//         return ans;
+//     }
+// }
+
+// method 2 BFS
+
+class Pair {
+    constructor(ele, hd) {
+        (this.ele = ele), (this.hd = hd);
+    }
+}
+class Solution {
+    bottomView(root) {
+        // code here
+        let ans = [];
+        if (root === null) return ans;
+        let q = [];
+        q.push(new Pair(root, 0));
+        let map = new Map();
+        let j = 0;
+        while (q.length > j) {
+            let size = q.length - j;
+            for (let i = 0; i < size; i++) {
+                let temp = q[j++];
+                let node = temp.ele, hd = temp.hd;
+                map.set(hd, node.data);
+                if (map.has(hd)) map.set(hd, node.data);
+                if (node.left !== null) q.push(new Pair(node.left, hd - 1));
+                if (node.right !== null) q.push(new Pair(node.right, hd + 1));
+            }
+        }
+        let sortedKeys = [...map.keys()].sort((a, b) => a - b);
+        for (let i = 0; i < sortedKeys.length; i++) {
+            ans.push(map.get(sortedKeys[i]));
+        }
+        return ans;
+    }
+}
