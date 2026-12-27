@@ -804,3 +804,33 @@ class Node {
 //     if (right === null) return left
 //     return root
 // }; // TC = O(n), SC = O(n)
+
+var pathSum = function (root, targetSum) {
+
+    let map = new Map();
+    map.set(0, 1);
+
+    let count = 0;
+
+    var solve = function (root, currSum) {
+
+        if (root === null) return;
+
+        currSum += root.val;
+
+        let remaining = currSum - targetSum;
+
+        count += map.get(remaining) || 0;
+
+        map.set(currSum, (map.get(currSum) || 0) + 1);
+
+        solve(root.left, currSum);
+        solve(root.right, currSum);
+
+        map.set(currSum, map.get(currSum) - 1);
+    };
+
+    solve(root, 0);
+
+    return count;
+};
