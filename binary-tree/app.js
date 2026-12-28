@@ -805,32 +805,76 @@ class Node {
 //     return root
 // }; // TC = O(n), SC = O(n)
 
-var pathSum = function (root, targetSum) {
+// que 18 leetcode -> 437 (medium)
 
-    let map = new Map();
-    map.set(0, 1);
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} targetSum
+ * @return {number}
+ */
+// var pathSum = function (root, targetSum) {
+//     // method 1 TC = O(n^2), SC = O(n)
+//     // function dfs(root, target) {
+//     //     if (root === null) return 0
+//     //     let count = solve(root, target)
+//     //     count += dfs(root.left, target)
+//     //     count += dfs(root.right, target)
+//     //     return count
+//     // }
+//     // function solve(root, target) {
+//     //     if (root === null) return 0
+//     //     let count = 0
+//     //     if (root.val === target) count++;
+//     //     count += solve(root.left, target - root.val)
+//     //     count += solve(root.right, target - root.val)
+//     //     return count
+//     // }
+//     // return dfs(root, targetSum)
 
-    let count = 0;
+//     // method 2 TC =O(n^2), SC = O(n)
+//     // let total = 0
+//     // function dfs(root, target) {
+//     //     if (root === null) return
+//     //     solve(root, target, 0)
+//     //     dfs(root.left, target, 0)
+//     //     dfs(root.right, target, 0)
+//     // }
+//     // function solve(root, target, currSum) {
+//     //     if (root === null) return
+//     //     currSum += root.val
+//     //     if (currSum === target) total += 1
+//     //     solve(root.left, target, currSum)
+//     //     solve(root.right, target, currSum)
+//     // }
+//     // dfs(root, targetSum)
+//     // return total
 
-    var solve = function (root, currSum) {
+//     // method 3 optimal TC = O(n), SC = O(n)
 
-        if (root === null) return;
+//     let map = new Map
+//     map.set(0, 1)
+//     let count = 0
+//     function solve(root, currSum) {
+//         if (root === null) return
+//         currSum += root.val
+//         let rem = currSum - targetSum
+//         count += map.get(rem) || 0
+//         map.set(currSum, (map.get(currSum) || 0) + 1)
+//         solve(root.left,currSum)
+//         solve(root.right,currSum)
+//         map.set(currSum,map.get(currSum) - 1)
+//     }
 
-        currSum += root.val;
+//     solve(root, 0)
+//     return count
+// };
 
-        let remaining = currSum - targetSum;
-
-        count += map.get(remaining) || 0;
-
-        map.set(currSum, (map.get(currSum) || 0) + 1);
-
-        solve(root.left, currSum);
-        solve(root.right, currSum);
-
-        map.set(currSum, map.get(currSum) - 1);
-    };
-
-    solve(root, 0);
-
-    return count;
-};
+// console.log(pathSum(buildTree([10, 5, -3, 3, 2, null, 11, 3, -2, null, 1]), 8))
