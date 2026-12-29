@@ -1193,3 +1193,35 @@ class Node {
 // };
 
 // console.log(pathSum(buildTree([10, 5, -3, 3, 2, null, 11, 3, -2, null, 1]), 8))
+
+// que 126 leetcode -> 105(medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {number[]} preorder
+ * @param {number[]} inorder
+ * @return {TreeNode}
+ */
+// var buildTree = function (preorder, inorder) {
+//     let i = 0
+//     let map = new Map()
+//     for (let j = 0; j < inorder.length; j++) {
+//         map.set(inorder[j], j)
+//     }
+//     function solve(pre, ino, st, end, map) {
+//         if (st > end) return null
+//         let node = new TreeNode(pre[i++])
+//         node.left = solve(pre, ino, st, map.get(node.val) - 1, map)
+//         node.right = solve(pre, ino, map.get(node.val) + 1, end, map)
+//         return node
+//     }
+
+//     return solve(preorder, inorder, 0, preorder.length - 1, map)
+// }; // TC = O(n), SC = O(n)
