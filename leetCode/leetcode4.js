@@ -47,3 +47,73 @@
 // }; // TC = O(n), SC = O(n)
 
 // console.log(searchBST(buildTree([4, 2, 7, 1, 3]), 2))
+
+// que 129 leetcode -> 235 (medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} k
+ * @return {number}
+ */
+// var kthSmallest = function (root, k) {
+//     let arr = []
+//     function solve(root, k) {
+//         if (root == null) return
+//         solve(root.left, k)
+//         arr.push(root.val)
+//         solve(root.right, k)
+//     }
+//     solve(root,k)
+//     if (arr.length < k) return -1
+//     return arr[k - 1]
+// }; // TC = O(n), SC = O(n)
+
+// console.log(kthSmallest(buildTree([5,3,6,2,4,null,null,1]),3))
+
+// que 130  leetcode -> 450 (medium)
+
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @param {number} key
+ * @return {TreeNode}
+ */
+// var leftMostRightTree = function (root) {
+//     while (root !== null && root.left !== null) {
+//         root = root.left;
+//     }
+//     return root;
+// }
+// var deleteNode = function (root, key) {
+//     if (root === null) return null
+//     else if (root.val > key) root.left = deleteNode(root.left, key);
+//     else if (root.val < key) root.right = deleteNode(root.right, key);
+//     else {
+//         if (root.left === null && root.right === null) return null
+//         else if (root.right === null) return root.left
+//         else if (root.left === null) return root.right
+//         else {
+//             let leftMost = leftMostRightTree(root.right)
+//             root.val = leftMost.val
+//             root.right = deleteNode(root.right, leftMost.val)
+//         }
+//     }
+//     return root
+// }; //TC = O(n), SC = O(n)
+
+// console.log(deleteNode(buildTree([5, 3, 6, 2, 4, null, 7]),3))
