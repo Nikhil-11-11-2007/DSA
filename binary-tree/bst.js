@@ -115,9 +115,24 @@ class BST {
 //         arr.push(root.val)
 //         solve(root.right, k)
 //     }
-//     solve(root,k)
+//     solve(root, k)
 //     if (arr.length < k) return -1
 //     return arr[k - 1]
+
+//     // method 2 optimal 
+
+//     let ans = -1
+//     let count = 0
+//     function solve(root) {
+//         if (root == null || count >= k) return
+//         solve(root.left, k)
+//         count++
+//         if (count === k) ans = root.val
+//         solve(root.right, k)
+//         return ans
+//     }
+//     solve(root)
+//     return ans
 // }; // TC = O(n), SC = O(n)
 
 // console.log(kthSmallest(buildTree([5,3,6,2,4,null,null,1]),3))
