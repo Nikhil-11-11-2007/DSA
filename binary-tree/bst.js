@@ -92,7 +92,7 @@ class BST {
 
 // console.log(searchBST(buildTree([4, 2, 7, 1, 3]), 2))
 
-// que 3 leetcode -> 235 (medium)
+// que 3 leetcode -> 230 (medium)
 
 /**
  * Definition for a binary tree node.

@@ -132,3 +132,26 @@
 // }; //TC = O(n), SC = O(n)
 
 // console.log(deleteNode(buildTree([5, 3, 6, 2, 4, null, 7]),3))
+
+// que 131 leetcode -> 643 and gfg pr alag hai pr same concept hai Max Sum Subarray of Size K
+/**
+ * @param {number[]} nums
+ * @param {number} k
+ * @return {number}
+ */
+// var findMaxAverage = function (nums, k) {
+//     let i = 0, j = 0, sum = 0, ans = -Infinity
+//     while (j < nums.length) {
+//         sum += nums[j]
+//         if (j - i + 1 < k) j++;
+//         else {
+//             ans = Math.max(ans, sum / k)
+//             sum -= nums[i]
+//             i++;
+//             j++;
+//         }
+//     }
+//     return ans
+// }; // TC = O(n), SC = O(1)
+
+// console.log(findMaxAverage([1, 12, -5, -6, 50, 3], 4))
